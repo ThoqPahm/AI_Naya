@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tải ảnh phân tích - Naya Grow AI Skin Analysis</title>
+    <meta name="description" content="Tải ảnh khuôn mặt để phân tích tình trạng da với công nghệ AI tiên tiến. Kết quả chính xác trong vài giây.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='modern-style.css') }}">
+</head>
+<body>
+    <!-- Background Pattern -->
+    <div class="bg-pattern"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/" class="navbar-brand">
+                <img src="https://nayagrow.phamthong.com/logo1.png" alt="NayaGrow">
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="/" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    Trang chủ
+                </a></li>
+                <li><a href="/#features" class="nav-link">Tính năng</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Upload Section -->
+    <section class="upload-section">
+        <div class="upload-container">
+            <div class="upload-card">
+                <!-- Header -->
+                <div class="upload-header">
+                    <h1 class="upload-title">
+                        <i class="fas fa-camera" style="color: var(--primary-color); margin-right: var(--space-4);"></i>
+                        Tải ảnh khuôn mặt
+                    </h1>
+                    <p class="upload-subtitle">
+                        Chọn ảnh rõ nét khuôn mặt để AI phân tích tình trạng da của bạn một cách chính xác nhất
+                    </p>
+                </div>
+
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); border-radius: var(--radius-lg); padding: var(--space-4); margin-bottom: var(--space-6); color: var(--error);">
+                            {% for message in messages %}
+                                <div style="display: flex; align-items: center; gap: var(--space-2);">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <span>{{ message }}</span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+
+                <!-- Upload Form -->
+                <form action="/upload" method="post" enctype="multipart/form-data" id="uploadForm">
+                    <!-- Upload Area -->
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" name="file" id="fileInput" accept="image/*" class="file-input" required>
+                        <div class="upload-content">
+                            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                            <div class="upload-text">
+                                Kéo thả ảnh vào đây hoặc <strong>nhấp để chọn</strong>
+                            </div>
+                            <div class="upload-hint">
+                                Hỗ trợ: JPG, PNG, GIF • Tối đa 10MB
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Image Preview -->
+                    <div id="imagePreview" class="image-preview" style="display: none;">
+                        <img id="previewImg" src="" alt="Preview" class="preview-image">
+                        <div style="margin-top: var(--space-4);">
+                            <button type="button" class="btn btn-secondary" onclick="clearImage()">
+                                <i class="fas fa-times"></i>
+                                Xóa ảnh
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div style="text-align: center; margin-top: var(--space-8);">
+                        <button type="submit" class="btn btn-primary btn-xl" id="analyzeBtn" disabled>
+                            <i class="fas fa-magic"></i>
+                            <span id="btnText">Phân tích ngay</span>
+                            <div class="loading-spinner" id="loadingSpinner" style="display: none; margin-left: var(--space-2);"></div>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Tips Section -->
+                <div class="tips-section">
+                    <h3 class="tips-title">
+                        <i class="fas fa-lightbulb" style="color: var(--warning);"></i>
+                        Mẹo để có kết quả tốt nhất
+                    </h3>
+                    <div class="tips-grid">
+                        <div class="tip-item">
+                            <i class="fas fa-check-circle tip-icon"></i>
+                            <span>Chụp trong ánh sáng tự nhiên</span>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-check-circle tip-icon"></i>
+                            <span>Khuôn mặt nhìn thẳng camera</span>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-check-circle tip-icon"></i>
+                            <span>Không makeup quá đậm</span>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-check-circle tip-icon"></i>
+                            <span>Ảnh rõ nét, không bị mờ</span>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-check-circle tip-icon"></i>
+                            <span>Tránh để đổ bóng trên mặt</span>
+                        </div>
+                        <div class="tip-item">
+                            <i class="fas fa-check-circle tip-icon"></i>
+                            <span>Khoảng cách phù hợp (30-50cm)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example Section -->
+                <div style="text-align: center; margin-top: var(--space-12); padding: var(--space-8); background: var(--gray-50); border-radius: var(--radius-xl);">
+                    <h4 style="font-size: 1.25rem; font-weight: 600; margin-bottom: var(--space-6); color: var(--gray-800);">
+                        <i class="fas fa-image" style="color: var(--info); margin-right: var(--space-2);"></i>
+                        Ảnh mẫu tham khảo
+                    </h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-6); max-width: 600px; margin: 0 auto;">
+                        <div style="text-align: center;">
+                            <img src="https://phamthong.com/img2.png" 
+                                 alt="Ảnh mẫu tốt" 
+                                 style="width: 100%; height: 200px; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-md);">
+                            <div style="margin-top: var(--space-3); display: flex; align-items: center; justify-content: center; gap: var(--space-2); color: var(--success);">
+                                <i class="fas fa-check-circle"></i>
+                                <span style="font-weight: 600; font-size: 0.875rem;">Tốt</span>
+                            </div>
+                        </div>
+                        <div style="text-align: center;">
+                            <img src="https://phamthong.com/img3.png" 
+                                 alt="Ảnh mẫu tốt" 
+                                 style="width: 100%; height: 200px; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-md);">
+                            <div style="margin-top: var(--space-3); display: flex; align-items: center; justify-content: center; gap: var(--space-2); color: var(--success);">
+                                <i class="fas fa-check-circle"></i>
+                                <span style="font-weight: 600; font-size: 0.875rem;">Tốt</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Notice -->
+                <div style="margin-top: var(--space-8); padding: var(--space-6); background: rgba(59, 130, 246, 0.05); border: 1px solid rgba(59, 130, 246, 0.1); border-radius: var(--radius-lg);">
+                    <div style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3);">
+                        <i class="fas fa-shield-alt" style="color: var(--info); font-size: 1.5rem;"></i>
+                        <h4 style="font-weight: 600; color: var(--gray-800); margin: 0;">Bảo mật & Quyền riêng tư</h4>
+                    </div>
+                    <p style="color: var(--gray-600); margin: 0; line-height: 1.6;">
+                        Ảnh của bạn được xử lý hoàn toàn tự động và không được lưu trữ trên hệ thống. 
+                        Chúng tôi cam kết bảo vệ quyền riêng tư và tuân thủ các tiêu chuẩn bảo mật quốc tế.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Naya Grow. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const uploadArea = document.getElementById('uploadArea');
+        const imagePreview = document.getElementById('imagePreview');
+        const previewImg = document.getElementById('previewImg');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const uploadForm = document.getElementById('uploadForm');
+        const btnText = document.getElementById('btnText');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+
+        // Drag and drop functionality
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                fileInput.files = files;
+                handleFileSelect();
+            }
+        });
+
+        // File input change
+        fileInput.addEventListener('change', handleFileSelect);
+
+        function handleFileSelect() {
+            const file = fileInput.files[0];
+            if (file) {
+                // Validate file type
+                const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
+                if (!validTypes.includes(file.type)) {
+                    showAlert('Vui lòng chọn file ảnh hợp lệ (JPG, PNG, GIF)', 'error');
+                    return;
+                }
+
+                // Validate file size (10MB)
+                if (file.size > 10 * 1024 * 1024) {
+                    showAlert('File ảnh quá lớn. Vui lòng chọn file nhỏ hơn 10MB', 'error');
+                    return;
+                }
+
+                // Show preview with animation
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewImg.src = e.target.result;
+                    imagePreview.style.display = 'block';
+                    analyzeBtn.disabled = false;
+                    
+                    // Animate preview appearance
+                    setTimeout(() => {
+                        imagePreview.style.opacity = '1';
+                        imagePreview.style.transform = 'translateY(0)';
+                    }, 10);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function clearImage() {
+            fileInput.value = '';
+            imagePreview.style.opacity = '0';
+            imagePreview.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                imagePreview.style.display = 'none';
+            }, 300);
+            analyzeBtn.disabled = true;
+        }
+
+        function showAlert(message, type = 'info') {
+            // Create alert element
+            const alert = document.createElement('div');
+            alert.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                z-index: 10000;
+                padding: var(--space-4);
+                border-radius: var(--radius-lg);
+                color: white;
+                font-weight: 600;
+                max-width: 400px;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+                ${type === 'error' ? 'background: var(--error);' : 'background: var(--info);'}
+            `;
+            alert.innerHTML = `
+                <div style="display: flex; align-items: center; gap: var(--space-2);">
+                    <i class="fas fa-${type === 'error' ? 'exclamation-triangle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(alert);
+            
+            // Animate in
+            setTimeout(() => {
+                alert.style.transform = 'translateX(0)';
+            }, 10);
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                alert.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(alert);
+                }, 300);
+            }, 5000);
+        }
+
+        // Form submission with loading state
+        uploadForm.addEventListener('submit', (e) => {
+            if (!fileInput.files[0]) {
+                e.preventDefault();
+                showAlert('Vui lòng chọn ảnh để phân tích', 'error');
+                return;
+            }
+
+            // Show loading state
+            analyzeBtn.disabled = true;
+            btnText.textContent = 'Đang phân tích...';
+            loadingSpinner.style.display = 'inline-block';
+            
+            // Add pulsing effect to the button
+            analyzeBtn.style.animation = 'pulse 2s infinite';
+        });
+
+        // Click to upload
+        uploadArea.addEventListener('click', (e) => {
+            if (e.target === uploadArea || e.target.closest('.upload-content')) {
+                fileInput.click();
+            }
+        });
+
+        // Initialize preview styles
+        imagePreview.style.opacity = '0';
+        imagePreview.style.transform = 'translateY(20px)';
+        imagePreview.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+
+        // Add entrance animation to upload card
+        window.addEventListener('load', () => {
+            const uploadCard = document.querySelector('.upload-card');
+            uploadCard.style.opacity = '0';
+            uploadCard.style.transform = 'translateY(30px)';
+            uploadCard.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            
+            setTimeout(() => {
+                uploadCard.style.opacity = '1';
+                uploadCard.style.transform = 'translateY(0)';
+            }, 100);
+        });
+
+        // Add file validation feedback
+        fileInput.addEventListener('change', () => {
+            const file = fileInput.files[0];
+            if (file) {
+                // Show file info
+                const fileInfo = document.createElement('div');
+                fileInfo.style.cssText = `
+                    margin-top: var(--space-4);
+                    padding: var(--space-3);
+                    background: rgba(16, 185, 129, 0.1);
+                    border: 1px solid rgba(16, 185, 129, 0.2);
+                    border-radius: var(--radius-lg);
+                    color: var(--success);
+                    font-size: 0.875rem;
+                    display: flex;
+                    align-items: center;
+                    gap: var(--space-2);
+                `;
+                fileInfo.innerHTML = `
+                    <i class="fas fa-check-circle"></i>
+                    <span>Đã chọn: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)</span>
+                `;
+                
+                // Remove existing file info
+                const existingInfo = uploadArea.querySelector('.file-info');
+                if (existingInfo) {
+                    existingInfo.remove();
+                }
+                
+                fileInfo.classList.add('file-info');
+                uploadArea.appendChild(fileInfo);
+            }
+        });
+    </script>
+</body>
+</html>

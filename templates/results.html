@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kết quả phân tích da - NayaGrow AI</title>
+    <meta name="description" content="Xem kết quả phân tích da chi tiết và nhận tư vấn chăm sóc da chuyên nghiệp từ AI.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='modern-style.css') }}">
+</head>
+<body>
+    <!-- Background Pattern -->
+    <div class="bg-pattern"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/" class="navbar-brand">
+                <img src="https://nayagrow.phamthong.com/logo1.png" alt="NayaGrow">
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="/" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    Trang chủ
+                </a></li>
+                <li><a href="/upload" class="nav-link">
+                    <i class="fas fa-camera"></i>
+                    Phân tích mới
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Results Section -->
+    <section class="results-section">
+        <div class="results-container">
+            <!-- Header -->
+            <div class="results-header">
+                <h1 class="results-title">
+                    <i class="fas fa-chart-line" style="color: var(--success); margin-right: var(--space-4);"></i>
+                    Kết quả phân tích da
+                </h1>
+                <p class="results-subtitle">
+                    AI đã phân tích ảnh của bạn và đưa ra kết quả chi tiết bên dưới
+                </p>
+            </div>
+
+            <!-- Main Results -->
+            <div class="results-content">
+                <!-- Image Section -->
+                <div class="results-image-section">
+                    <img src="{{ image_path }}" 
+                         alt="Ảnh đã phân tích" 
+                         class="results-image">
+                    <div class="analysis-badge">
+                        <i class="fas fa-check"></i>
+                        Đã phân tích
+                    </div>
+                </div>
+
+                <!-- Results Details -->
+                <div class="results-details">
+                    <!-- Condition Result -->
+                    <div class="condition-result">
+                        <div class="condition-label">
+                            <i class="fas fa-diagnoses" style="color: var(--primary-color);"></i>
+                            Tình trạng da của bạn
+                        </div>
+                        <div class="condition-value">
+                            {{ condition }}
+                        </div>
+                    </div>
+
+                    <!-- Treatment Recommendations -->
+                    <div class="treatment-section">
+                        <h3 class="treatment-title">
+                            <i class="fas fa-prescription-bottle-alt" style="color: var(--info);"></i>
+                            Gợi ý cách makeup
+                        </h3>
+                        <div class="treatment-list">
+                            {% for step in treatment %}
+                            <div class="treatment-item">
+                                <i class="fas fa-check-circle treatment-icon"></i>
+                                <span>{{ step }}</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="results-actions">
+                        <a href="/upload" class="btn btn-primary btn-lg">
+                            <i class="fas fa-redo"></i>
+                            Phân tích lại
+                        </a>
+                        <button class="btn btn-secondary btn-lg" onclick="shareResults()">
+                            <i class="fas fa-share-alt"></i>
+                            Chia sẻ kết quả
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommended Products -->
+            <div class="products-section" style="background: var(--white); padding: var(--space-16) 0;">
+                <div class="products-container">
+                    <div class="products-header">
+                        <h2 class="products-title">
+                            <i class="fas fa-shopping-bag" style="color: var(--warning); margin-right: var(--space-3);"></i>
+                            Sản phẩm được khuyên dùng
+                        </h2>
+                        <p style="color: var(--gray-600); font-size: 1.125rem;">
+                            Dựa trên kết quả phân tích, đây là những sản phẩm phù hợp với tình trạng da của bạn
+                        </p>
+                    </div>
+                    
+                     <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://phamthong.com/img4.png" 
+                         alt="Xịt khoá nền Sương Khoá" 
+                         class="product-image"
+                         loading="lazy">
+                    <div class="product-content">
+                        <h3 class="product-title">
+                            <i class="fas fa-droplet" style="color: var(--primary-color);"></i>
+                            Xịt khoá nền "Sương Khoá"
+                        </h3>
+                        <p class="product-description">
+                           Giữ lớp nền bền màu suốt 6–8 giờ mà vẫn thông thoáng như không. Với dạng sương mịn cùng chiết xuất lô hội và niacinamide, Sương Khóa vừa cố định lớp trang điểm vừa cấp ẩm dịu nhẹ, phù hợp cho mọi loại da – đặc biệt là da thường đến hỗn hợp.
+                        </p>
+                        <div class="product-footer">
+                            <span class="product-badge badge-success">Hiệu quả cao</span>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <div class="product-card">
+                    <img src="https://phamthong.com/img5.png" 
+                         alt="Phấn phủ Lụa Trong" 
+                         class="product-image"
+                         loading="lazy">
+                    <div class="product-content">
+                        <h3 class="product-title">
+                            <i class="fas fa-sun" style="color: var(--warning);"></i>
+                            Phấn phủ "Lụa Trong"
+                        </h3>
+                        <p class="product-description">
+                            Phấn phủ không màu (translucent) với kết cấu siêu mịn, mang lại lớp nền trong suốt tự nhiên như làn lụa. Dạng bột nén hoặc bột rời, phù hợp với mọi loại da – đặc biệt là da dầu hoặc cần giữ makeup lâu. Không gây nặng mặt, hỗ trợ làm mờ lỗ chân lông hiệu quả.
+                        </p>
+                        <div class="product-footer">
+                            <span class="product-badge badge-info">Công nghệ mới</span>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="https://phamthong.com/img6.png" 
+                         alt="Son môi Mộng Dịu" 
+                         class="product-image"
+                         loading="lazy">
+                    <div class="product-content">
+                        <h3 class="product-title">
+                            <i class="fas fa-leaf" style="color: var(--success);"></i>
+                           Son môi "Mộng Dịu"
+                        </h3>
+                        <p class="product-description">
+                            Son bóng nhẹ màu, nhiều dưỡng nhưng không gây dính – mang đến đôi môi căng mọng, êm dịu và tươi tắn mỗi ngày. Thiết kế thân son trong suốt, dễ chọn màu. Có 3 tông hợp nhiều kiểu da: cam đào, hồng sữa, đỏ cherry. Phù hợp cho môi khô và những ai yêu thích vẻ bóng nhẹ nhàng, không nặng môi.
+                        </p>
+                        <div class="product-footer">
+                            <span class="product-badge badge-warning">Premium</span>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Tips -->
+            <div style="margin-top: var(--space-16);">
+                <div class="glass-card" style="padding: var(--space-12);">
+                    <h3 style="font-size: 1.75rem; font-weight: 700; margin-bottom: var(--space-8); text-align: center; color: var(--gray-800);">
+                        <i class="fas fa-lightbulb" style="color: var(--warning); margin-right: var(--space-3);"></i>
+                        Lời khuyên chuyên gia
+                    </h3>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-8);">
+                        <div class="glass-card" style="padding: var(--space-6); text-align: center;">
+                            <div style="width: 60px; height: 60px; margin: 0 auto var(--space-4); background: linear-gradient(135deg, #f59e0b, #f97316); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-sun" style="color: white; font-size: 1.5rem;"></i>
+                            </div>
+                            <h4 style="font-weight: 600; margin-bottom: var(--space-3); color: var(--gray-800);">Bảo vệ khỏi tia UV</h4>
+                            <p style="color: var(--gray-600); font-size: 0.875rem; line-height: 1.6;">
+                                Luôn sử dụng kem chống nắng SPF 30+ mỗi ngày, kể cả khi ở trong nhà
+                            </p>
+                        </div>
+                        
+                        <div class="glass-card" style="padding: var(--space-6); text-align: center;">
+                            <div style="width: 60px; height: 60px; margin: 0 auto var(--space-4); background: linear-gradient(135deg, #06b6d4, #0891b2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-tint" style="color: white; font-size: 1.5rem;"></i>
+                            </div>
+                            <h4 style="font-weight: 600; margin-bottom: var(--space-3); color: var(--gray-800);">Duy trì độ ẩm</h4>
+                            <p style="color: var(--gray-600); font-size: 0.875rem; line-height: 1.6;">
+                                Uống đủ 2-3 lít nước mỗi ngày và dưỡng ẩm da đều đặn
+                            </p>
+                        </div>
+                        
+                        <div class="glass-card" style="padding: var(--space-6); text-align: center;">
+                            <div style="width: 60px; height: 60px; margin: 0 auto var(--space-4); background: linear-gradient(135deg, #10b981, #059669); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-apple-alt" style="color: white; font-size: 1.5rem;"></i>
+                            </div>
+                            <h4 style="font-weight: 600; margin-bottom: var(--space-3); color: var(--gray-800);">Chế độ ăn lành mạnh</h4>
+                            <p style="color: var(--gray-600); font-size: 0.875rem; line-height: 1.6;">
+                                Bổ sung vitamin C, E và chất chống oxy hóa từ trái cây, rau xanh
+                            </p>
+                        </div>
+                        
+                        <div class="glass-card" style="padding: var(--space-6); text-align: center;">
+                            <div style="width: 60px; height: 60px; margin: 0 auto var(--space-4); background: linear-gradient(135deg, #8b5cf6, #7c3aed); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-bed" style="color: white; font-size: 1.5rem;"></i>
+                            </div>
+                            <h4 style="font-weight: 600; margin-bottom: var(--space-3); color: var(--gray-800);">Ngủ đủ giấc</h4>
+                            <p style="color: var(--gray-600); font-size: 0.875rem; line-height: 1.6;">
+                                7-8 tiếng mỗi đêm để da có thời gian tự phục hồi và tái tạo
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Tracking CTA -->
+            <div style="margin-top: var(--space-16); text-align: center;">
+                <div class="glass-card" style="padding: var(--space-12); background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(249, 147, 251, 0.05) 100%);">
+                    <h3 style="font-size: 2rem; font-weight: 700; margin-bottom: var(--space-4); color: var(--gray-800);">
+                        Lưu lại kết quả, phong cách của bạn
+                    </h3>
+                    <p style="font-size: 1.125rem; color: var(--gray-600); margin-bottom: var(--space-8); max-width: 600px; margin-left: auto; margin-right: auto;">
+Ghi lại hành trình makeup của bạn qua từng lần thử.
+AI sẽ gợi ý kiểu trang điểm phù hợp nhất với tình trạng da và cá tính của bạn.
+                    </p>
+                    <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
+                        <a href="/upload" class="btn btn-primary btn-lg">
+                            <i class="fas fa-camera"></i>
+                            Phân tích lần tiếp theo
+                        </a>
+                        <button class="btn btn-secondary btn-lg" onclick="downloadReport()">
+                            <i class="fas fa-download"></i>
+                            Tải kết quả PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Naya Grow. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Share results function
+        function shareResults() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Kết quả phân tích da - NayaGrow',
+                    text: 'Tôi vừa phân tích da với AI của NayaGrow. Kết quả rất chi tiết và hữu ích!',
+                    url: window.location.href
+                }).catch(console.error);
+            } else {
+                // Fallback for browsers that don't support Web Share API
+                const url = window.location.href;
+                navigator.clipboard.writeText(url).then(() => {
+                    showNotification('Đã sao chép link kết quả vào clipboard!', 'success');
+                }).catch(() => {
+                    showNotification('Không thể sao chép link. Vui lòng thử lại.', 'error');
+                });
+            }
+        }
+
+        // Download report function (placeholder)
+        function downloadReport() {
+            showNotification('Tính năng tải báo cáo PDF sẽ có sớm!', 'info');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            const colors = {
+                success: 'var(--success)',
+                error: 'var(--error)',
+                info: 'var(--info)',
+                warning: 'var(--warning)'
+            };
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                z-index: 10000;
+                background: ${colors[type]};
+                color: white;
+                padding: var(--space-4) var(--space-6);
+                border-radius: var(--radius-lg);
+                font-weight: 600;
+                max-width: 400px;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+                box-shadow: var(--shadow-xl);
+            `;
+            
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: var(--space-2);">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-triangle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 10);
+            
+            // Remove after 4 seconds
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 4000);
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animatable elements
+        document.querySelectorAll('.product-card, .treatment-item, .glass-card').forEach((element, index) => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+            observer.observe(element);
+        });
+
+        // Stagger animation for treatment items
+        document.querySelectorAll('.treatment-item').forEach((item, index) => {
+            setTimeout(() => {
+                item.style.opacity = '1';
+                item.style.transform = 'translateY(0)';
+            }, index * 150);
+        });
+
+        // Add entrance animation to main content
+        window.addEventListener('load', () => {
+            const resultsContent = document.querySelector('.results-content');
+            resultsContent.style.opacity = '0';
+            resultsContent.style.transform = 'translateY(30px)';
+            resultsContent.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            
+            setTimeout(() => {
+                resultsContent.style.opacity = '1';
+                resultsContent.style.transform = 'translateY(0)';
+            }, 200);
+        });
+
+        // Add hover effects to product cards
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-12px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(-8px) scale(1)';
+            });
+        });
+
+        // Add click tracking for analytics (placeholder)
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                // Analytics tracking would go here
+                console.log('Button clicked:', e.target.textContent.trim());
+            });
+        });
+    </script>
+</body>
+</html>

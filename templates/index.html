@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NayaGrow - AI Skin Analysis | Phân tích da thông minh</title>
+    <meta name="description" content="Phân tích tình trạng da với công nghệ AI tiên tiến. Nhận diện chính xác các vấn đề về da và được tư vấn giải pháp chuyên nghiệp.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='modern-style.css') }}">
+</head>
+<body>
+    <!-- Background Pattern -->
+    <div class="bg-pattern"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="/" class="navbar-brand">
+                <img src="https://nayagrow.phamthong.com/logo1.png" alt="NayaGrow"> 
+            </a>
+            <ul class="navbar-nav">
+                <li><a href="#features" class="nav-link">Tính năng</a></li>
+                <li><a href="#products" class="nav-link">Sản phẩm</a></li>
+                <li><a href="/upload" class="btn btn-primary">Phân tích ngay</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Floating Elements -->
+        <div class="floating-orb"></div>
+        <div class="floating-orb"></div>
+        <div class="floating-orb"></div>
+        
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Phân tích da AI<br>
+                    <span style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">thông minh</span>
+                </h1>
+                <p class="hero-subtitle">
+                   Khám phá phong cách makeup phù hợp với tình trạng làn da và gương mặt của bạn. Công nghệ AI của Naya Grow sẽ gợi ý sản phẩm và kỹ thuật makeup tối ưu cho bạn.
+                </p>
+                <div class="hero-actions">
+                    <a href="/upload" class="btn btn-primary btn-xl">
+                        <i class="fas fa-camera"></i>
+                        Bắt đầu phân tích
+                    </a>
+                    <a href="#features" class="btn btn-secondary btn-xl">
+                        <i class="fas fa-info-circle"></i>
+                        Tìm hiểu thêm
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://phamthong.com/img1.png" 
+                     alt="AI Skin Analysis Technology" 
+                     loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="features-container">
+            <div class="features-header">
+                <h2 class="features-title">Tại sao chọn Naya Grow?</h2>
+                <p class="features-subtitle">
+                    Công nghệ AI tiên tiến kết hợp với chuyên môn dermatology
+                </p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="feature-title">AI Thông minh</h3>
+                    <p class="feature-description">
+                        Sử dụng deep learning và computer vision để phân tích chính xác 
+                        tình trạng da với độ chính xác lên đến 95%.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="feature-title">Nhanh chóng</h3>
+                    <p class="feature-description">
+                        Chỉ cần một ảnh chân dung để nhận tư vấn makeup phù hợp trong vài giây
+
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3 class="feature-title">Chuyên nghiệp</h3>
+                    <p class="feature-description">
+                        Tư vấn dựa trên kiến thức chuyên môn từ các makeup artist 
+                        và chuyên gia về da liễu hàng đầu.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Bảo mật</h3>
+                    <p class="feature-description">
+                        Dữ liệu cá nhân được bảo vệ tuyệt đối với công nghệ mã hóa 
+                        tiên tiến và tuân thủ GDPR.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="feature-title">Ghi nhớ phong cách</h3>
+                    <p class="feature-description">
+                        Mọi gợi ý makeup mà bạn từng yêu thích sẽ được lưu lại để tham khảo sau. Không còn phải chụp màn hình hay ghi nhớ thủ công nữa!
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Đa nền tảng</h3>
+                    <p class="feature-description">
+                        Sử dụng mọi lúc mọi nơi trên điện thoại, tablet hay máy tính 
+                        với giao diện responsive hiện đại.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="products-container">
+            <div class="products-header">
+                <h2 class="products-title">Sản phẩm được khuyên dùng</h2>
+                <p class="features-subtitle">
+                    Các sản phẩm chăm sóc da được lựa chọn kỹ lưỡng bởi chuyên gia
+                </p>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://phamthong.com/img4.png" 
+                         alt="Xịt khoá nền Sương Khoá" 
+                         class="product-image"
+                         loading="lazy">
+                    <div class="product-content">
+                        <h3 class="product-title">
+                            <i class="fas fa-droplet" style="color: var(--primary-color);"></i>
+                            Xịt khoá nền "Sương Khoá"
+                        </h3>
+                        <p class="product-description">
+                           Giữ lớp nền bền màu suốt 6–8 giờ mà vẫn thông thoáng như không. Với dạng sương mịn cùng chiết xuất lô hội và niacinamide, Sương Khóa vừa cố định lớp trang điểm vừa cấp ẩm dịu nhẹ, phù hợp cho mọi loại da – đặc biệt là da thường đến hỗn hợp.
+                        </p>
+                        <div class="product-footer">
+                            <span class="product-badge badge-success">Hiệu quả cao</span>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <div class="product-card">
+                    <img src="https://phamthong.com/img5.png" 
+                         alt="Phấn phủ Lụa Trong" 
+                         class="product-image"
+                         loading="lazy">
+                    <div class="product-content">
+                        <h3 class="product-title">
+                            <i class="fas fa-sun" style="color: var(--warning);"></i>
+                            Phấn phủ "Lụa Trong"
+                        </h3>
+                        <p class="product-description">
+                            Phấn phủ không màu (translucent) với kết cấu siêu mịn, mang lại lớp nền trong suốt tự nhiên như làn lụa. Dạng bột nén hoặc bột rời, phù hợp với mọi loại da – đặc biệt là da dầu hoặc cần giữ makeup lâu. Không gây nặng mặt, hỗ trợ làm mờ lỗ chân lông hiệu quả.
+                        </p>
+                        <div class="product-footer">
+                            <span class="product-badge badge-info">Công nghệ mới</span>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="https://phamthong.com/img6.png" 
+                         alt="Son môi Mộng Dịu" 
+                         class="product-image"
+                         loading="lazy">
+                    <div class="product-content">
+                        <h3 class="product-title">
+                            <i class="fas fa-leaf" style="color: var(--success);"></i>
+                           Son môi "Mộng Dịu"
+                        </h3>
+                        <p class="product-description">
+                            Son bóng nhẹ màu, nhiều dưỡng nhưng không gây dính – mang đến đôi môi căng mọng, êm dịu và tươi tắn mỗi ngày. Thiết kế thân son trong suốt, dễ chọn màu. Có 3 tông hợp nhiều kiểu da: cam đào, hồng sữa, đỏ cherry. Phù hợp cho môi khô và những ai yêu thích vẻ bóng nhẹ nhàng, không nặng môi.
+                        </p>
+                        <div class="product-footer">
+                            <span class="product-badge badge-warning">Premium</span>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="padding: var(--space-24) 0; background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(249, 147, 251, 0.05) 100%);">
+        <div class="container">
+            <div class="glass-card" style="padding: var(--space-12); text-align: center;">
+                <h2 style="font-size: 2.5rem; font-weight: 700; margin-bottom: var(--space-6); color: var(--gray-800);">
+                    Sẵn sàng để makeup đẹp hơn mỗi ngày?
+                </h2>
+                <p style="font-size: 1.25rem; color: var(--gray-600); margin-bottom: var(--space-8); max-width: 600px; margin-left: auto; margin-right: auto;">
+                   Chỉ cần một bức ảnh, AI sẽ giúp bạn tìm được phong cách makeup phù hợp nhất với khuôn mặt và làn da của mình. Đừng makeup theo cảm tính nữa – hãy để công nghệ dẫn lối!
+                </p>
+                <a href="/upload" class="btn btn-primary btn-xl">
+                    <i class="fas fa-camera"></i>
+                    Bắt đầu phân tích ngay
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>NayaGrow</h4>
+                    <p style="color: var(--gray-400); line-height: 1.6;">
+                        Công nghệ AI tiên tiến cho việc phân tích da và makeup thông minh. 
+                        Đồng hành cùng bạn trên hành trình làm đẹp.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Sản phẩm</h4>
+                    <ul class="footer-links">
+                        <li><a href="/upload">Phân tích da AI</a></li>
+                        <li><a href="#products">Sản phẩm khuyên dùng</a></li>
+                        <li><a href="#features">Tính năng</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Hỗ trợ</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Hướng dẫn sử dụng</a></li>
+                        <li><a href="#">Câu hỏi thường gặp</a></li>
+                        <li><a href="#">Liên hệ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Pháp lý</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                        <li><a href="#">Điều khoản sử dụng</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" class="social-link" aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="social-link" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social-link" aria-label="Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social-link" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Naya Grow. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        let lastScrollY = window.scrollY;
+        const navbar = document.querySelector('.navbar');
+
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+            
+            if (currentScrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = 'var(--shadow-lg)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = 'var(--shadow-md)';
+            }
+            
+            lastScrollY = currentScrollY;
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe feature cards and product cards
+        document.querySelectorAll('.feature-card, .product-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+            observer.observe(card);
+        });
+
+        // Add loading states to buttons
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if (this.href && this.href.includes('/upload')) {
+                    // Don't prevent default, just add loading state briefly
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang tải...';
+                    this.style.pointerEvents = 'none';
+                    
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.style.pointerEvents = 'auto';
+                    }, 1000);
+                }
+            });
+        });
+
+        // Preload critical images
+        const criticalImages = [
+            'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80'
+        ];
+
+        criticalImages.forEach(src => {
+            const img = new Image();
+            img.src = src;
+        });
+    </script>
+</body>
+</html>
